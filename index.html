@@ -3,188 +3,433 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f6f8">
-  <meta name="description" content="MEDVORA is a healthcare technology platform under development by DWAL LLC, initially focused on kidney health.">
-  <title>MEDVORA — Intelligent Health Management</title>
+  <meta name="theme-color" content="#05070b">
+  <meta name="description" content="MEDVORA by DWAL LLC — Connected clinical intelligence for kidney health. A healthcare technology prototype under development for independent nephrology practices, physicians, and patients.">
+  <title>MEDVORA — Connected Clinical Intelligence for Kidney Health</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="MEDVORA home">
-      <span class="mark" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span>MEDVORA</span>
-    </a>
-    <span class="header-tagline">Intelligent Health Management</span>
-    <nav aria-label="Main navigation">
-      <a href="#platform">Platform</a>
-      <a href="#principles">Principles</a>
-      <a href="#notices">Notices</a>
-      <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
-    </nav>
+    <div class="shell header-inner">
+      <a class="wordmark" href="#top" aria-label="MEDVORA home">
+        <img class="brand-icon" src="favicon.svg" alt="" width="24" height="24">
+        <span class="wordmark-text">MEDVORA</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#problem">Problem</a>
+        <a href="#approach">Approach</a>
+        <a href="#physicians">Physicians</a>
+        <a href="#patients">Patients</a>
+        <a href="#responsibility">Privacy</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
-    <section class="hero section-shell" id="top">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> A platform in development</p>
-        <h1>Health information,<br><span>in better context.</span></h1>
-        <p class="hero-intro">MEDVORA is a healthcare technology platform under development by DWAL LLC, exploring a more connected, understandable view of health—beginning with kidney care.</p>
-        <a class="text-link" href="#platform">Explore the platform <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="hero-art" role="img" aria-label="Abstract, layered visualization of a connected health record">
-        <div class="orbit orbit-outer"></div>
-        <div class="orbit orbit-mid"></div>
-        <div class="orbit orbit-inner"></div>
-        <div class="art-core"><span class="core-cross"></span><span class="core-cross vertical"></span></div>
-        <div class="data-point point-one"></div><div class="data-point point-two"></div><div class="data-point point-three"></div>
-        <div class="art-label label-top">ONE CLEARER PICTURE</div>
-        <div class="art-label label-bottom">PATIENT-AUTHORIZED · SOURCE-LINKED</div>
-        <div class="art-caption"><span class="caption-line"></span><span>HEALTH, IN CONTEXT</span></div>
-      </div>
-      <div class="hero-foot">
-        <span>01 — A thoughtful approach to complex health information</span>
-        <span>Initially focused on kidney health</span>
+    <!-- 1. Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            Connected clinical intelligence for kidney health
+          </p>
+          <h1 id="hero-title">Clinical clarity.<br><span>Connected care.</span></h1>
+          <p class="hero-lead">MEDVORA is being developed to bring fragmented health information together, helping physicians review clinical records efficiently and patients better understand their kidney health.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#approach">Explore the approach</a>
+            <a class="btn-secondary" href="#responsibility">Prototype status &amp; privacy</a>
+          </div>
+          <p class="hero-meta">
+            <span>Development-stage prototype</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>Independent nephrology focus</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>Not for clinical care</span>
+          </p>
+        </div>
+
+        <div class="hero-visual" role="img" aria-label="Abstract architectural diagram illustrating fragmented clinical records, lab results, and medications converging into a unified longitudinal view">
+          <svg class="convergence-svg" viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="coreHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#dbe6f5" stop-opacity="0.22"/>
+                <stop offset="55%" stop-color="#4e698a" stop-opacity="0.08"/>
+                <stop offset="100%" stop-color="#05070b" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9db1c9" stop-opacity="0.06"/>
+                <stop offset="50%" stop-color="#e5edf7" stop-opacity="0.48"/>
+                <stop offset="100%" stop-color="#9db1c9" stop-opacity="0.06"/>
+              </linearGradient>
+              <linearGradient id="streamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#7c92ad" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#f2f6fb" stop-opacity="0.72"/>
+              </linearGradient>
+            </defs>
+
+            <circle cx="260" cy="210" r="185" fill="url(#coreHalo)"/>
+
+            <!-- Concentric precision rings -->
+            <circle class="ring-slow" cx="260" cy="210" r="168" stroke="#c8d6e6" stroke-opacity="0.11" stroke-width="1"/>
+            <circle class="ring-dashed" cx="260" cy="210" r="126" stroke="#c8d6e6" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="3 7"/>
+            <circle cx="260" cy="210" r="84" stroke="url(#arcGrad)" stroke-width="1.2"/>
+
+            <!-- Orbital convergence ellipses -->
+            <ellipse cx="260" cy="210" rx="196" ry="74" transform="rotate(-22 260 210)" stroke="#c8d6e6" stroke-opacity="0.16" stroke-width="1"/>
+            <ellipse cx="260" cy="210" rx="178" ry="62" transform="rotate(34 260 210)" stroke="#c8d6e6" stroke-opacity="0.13" stroke-width="1"/>
+
+            <!-- Converging data paths -->
+            <path d="M68 118 C135 128, 178 166, 224 194" stroke="url(#streamGrad)" stroke-width="1.2"/>
+            <path d="M74 304 C142 292, 182 252, 224 226" stroke="url(#streamGrad)" stroke-width="1.2"/>
+            <path d="M452 126 C386 138, 342 168, 296 194" stroke="url(#streamGrad)" stroke-width="1.2"/>
+            <path d="M446 298 C382 284, 340 250, 296 226" stroke="url(#streamGrad)" stroke-width="1.2"/>
+
+            <!-- Outer source nodes -->
+            <g>
+              <circle cx="68" cy="118" r="5" fill="#0d1626" stroke="#dce6f2" stroke-width="1.5"/>
+              <circle cx="74" cy="304" r="5" fill="#0d1626" stroke="#b9c9dc" stroke-width="1.5"/>
+              <circle cx="452" cy="126" r="5" fill="#0d1626" stroke="#dce6f2" stroke-width="1.5"/>
+              <circle cx="446" cy="298" r="5" fill="#0d1626" stroke="#b9c9dc" stroke-width="1.5"/>
+            </g>
+
+            <!-- Central unified core -->
+            <circle cx="260" cy="210" r="42" fill="#0b1322" stroke="#dce6f2" stroke-opacity="0.34" stroke-width="1.2"/>
+            <circle cx="260" cy="210" r="28" fill="#101c31" stroke="#eef4fb" stroke-opacity="0.22" stroke-width="1"/>
+            <path d="M249 218V202m11 21V197m11 19V201" stroke="#f4f7fb" stroke-linecap="round" stroke-width="2.6"/>
+
+            <!-- Architectural annotations -->
+            <text x="58" y="98" fill="#9fb0c5" font-size="10" letter-spacing="1.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">LAB HISTORIES</text>
+            <text x="58" y="330" fill="#9fb0c5" font-size="10" letter-spacing="1.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">MEDICATIONS</text>
+            <text x="364" y="106" fill="#9fb0c5" font-size="10" letter-spacing="1.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">EXTERNAL RECORDS</text>
+            <text x="362" y="324" fill="#9fb0c5" font-size="10" letter-spacing="1.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">PATIENT CONTEXT</text>
+            <text x="195" y="394" fill="#7c8fa6" font-size="10" letter-spacing="2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">SOURCE-TRACEABLE VIEW</text>
+          </svg>
+        </div>
       </div>
     </section>
 
-    <section class="intro-band" aria-label="Platform overview">
-      <div class="section-shell intro-grid">
-        <p class="eyebrow">THE IDEA</p>
+    <!-- 2. The Problem -->
+    <section class="section band-navy" id="problem" aria-labelledby="problem-title">
+      <div class="shell">
+        <div class="section-grid-intro">
+          <div>
+            <p class="eyebrow">01 / The problem</p>
+            <h2 id="problem-title">Vital clinical context is scattered across disconnected systems.</h2>
+          </div>
+          <p class="section-lead">In kidney care, a single patient’s history often spans independent nephrology clinics, hospital admissions, primary care offices, and separate laboratory portals. Critical details arrive in incompatible formats—or remain out of view when decisions are made.</p>
+        </div>
+
+        <div class="hairline-list three-col">
+          <article class="hairline-item">
+            <span class="item-index">01</span>
+            <h3>Fragmented medical records</h3>
+            <p>Clinical notes, diagnoses, and discharge summaries live in separate EHRs and patient portals, forcing practices to assemble longitudinal history manually before every visit.</p>
+          </article>
+          <article class="hairline-item">
+            <span class="item-index">02</span>
+            <h3>Scattered laboratory results</h3>
+            <p>Kidney function markers, urine studies, and electrolytes collected across different labs rarely appear on one coherent timeline with consistent units and dates.</p>
+          </article>
+          <article class="hairline-item">
+            <span class="item-index">03</span>
+            <h3>Disconnected medication histories</h3>
+            <p>Prescriptions updated by multiple specialists can leave active lists out of sync, making dose changes, duplicates, and omissions harder to catch quickly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. The MEDVORA Approach -->
+    <section class="section band-midnight" id="approach" aria-labelledby="approach-title">
+      <div class="shell">
+        <div class="section-grid-intro">
+          <div>
+            <p class="eyebrow">02 / The MEDVORA approach</p>
+            <h2 id="approach-title">Built for clarity.<br><span>Grounded in provenance.</span></h2>
+          </div>
+          <p class="section-lead">MEDVORA starts with independent nephrology practices, physicians, and patients—with an underlying clinical architecture designed to expand thoughtfully into additional medical specialties over time.</p>
+        </div>
+
+        <div class="pillars">
+          <article class="pillar">
+            <div class="pillar-head">
+              <span class="item-index">01</span>
+              <span class="pillar-tag">Connectivity</span>
+            </div>
+            <h3>Connected clinical information</h3>
+            <p>Patient-authorized connectivity is being designed to bring records from separate healthcare systems into one organized view while keeping the originating source and timestamp visible.</p>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-head">
+              <span class="item-index">02</span>
+              <span class="pillar-tag">Structure</span>
+            </div>
+            <h3>Organized clinical intelligence</h3>
+            <p>Rather than presenting raw document streams, MEDVORA structures longitudinal laboratory trends, clinical problems, and medication records around how specialists actually review complex care.</p>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-head">
+              <span class="item-index">03</span>
+              <span class="pillar-tag">Understanding</span>
+            </div>
+            <h3>Clear patient understanding</h3>
+            <p>Plain-language kidney health education helps patients make sense of what their laboratory panels measure and arrive at appointments with clearer, more focused questions.</p>
+          </article>
+        </div>
+
+        <div class="vision-strip">
+          <span class="vision-label">Long-term direction</span>
+          <p>Beginning with kidney health for independent nephrology practices, with a modular foundation intended to support additional complex medical specialties in the future.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Physician Experience -->
+    <section class="section band-navy" id="physicians" aria-labelledby="physicians-title">
+      <div class="shell split-showcase">
+        <div class="showcase-copy">
+          <p class="eyebrow">03 / Physician experience</p>
+          <h2 id="physicians-title">Designed for efficient clinical review.</h2>
+          <p class="section-lead">Every screen is explored around one goal: reducing chart-assembly friction while keeping original clinical data and source provenance unmistakable.</p>
+
+          <dl class="feature-ledger">
+            <div class="ledger-row">
+              <dt>Longitudinal laboratory history</dt>
+              <dd>Track kidney function, urine albumin and protein ratios, and electrolytes across time with original units, collection dates, and qualified values preserved.</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Problem-based clinical summaries</dt>
+              <dd>Review structured clinical context organized around kidney health, related conditions, and recent changes—supporting pre-visit preparation without replacing physician judgment.</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Medication discrepancy identification</dt>
+              <dd>Surface differences between external prescriptions and practice records so clinicians can spot potential duplicates, omissions, or dose changes early.</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Source traceability</dt>
+              <dd>Every surfaced laboratory result, condition, and medication stays linked to its originating health system, record type, and effective date.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="showcase-frame" aria-hidden="true">
+          <div class="device-chrome">
+            <span class="chrome-label">PHYSICIAN WORKSPACE · ILLUSTRATIVE CONCEPT</span>
+            <span class="chrome-badge">SYNTHETIC DATA</span>
+          </div>
+
+          <div class="mockup-block">
+            <div class="mockup-row-head">
+              <span>Longitudinal eGFR &amp; Creatinine</span>
+              <span class="mockup-muted">4-source timeline</span>
+            </div>
+            <svg class="trend-svg" viewBox="0 0 360 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="0" y1="22" x2="360" y2="22" stroke="#c8d6e6" stroke-opacity="0.1"/>
+              <line x1="0" y1="52" x2="360" y2="52" stroke="#c8d6e6" stroke-opacity="0.1"/>
+              <line x1="0" y1="80" x2="360" y2="80" stroke="#c8d6e6" stroke-opacity="0.14"/>
+              <path d="M18 30 L108 36 L204 44 L318 54" stroke="#e6eef8" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="18" cy="30" r="3.5" fill="#0c1421" stroke="#e6eef8" stroke-width="1.75"/>
+              <circle cx="108" cy="36" r="3.5" fill="#0c1421" stroke="#e6eef8" stroke-width="1.75"/>
+              <circle cx="204" cy="44" r="3.5" fill="#0c1421" stroke="#e6eef8" stroke-width="1.75"/>
+              <circle cx="318" cy="54" r="4" fill="#f4f7fb"/>
+            </svg>
+            <div class="mockup-dates">
+              <span>Q1 · Clinic Lab</span>
+              <span>Q2 · Regional Hospital</span>
+              <span>Q3 · Reference Lab</span>
+              <span>Latest · Dated</span>
+            </div>
+          </div>
+
+          <div class="mockup-divider"></div>
+
+          <div class="mockup-block">
+            <div class="mockup-row-head">
+              <span>Medication Discrepancy Check</span>
+              <span class="mockup-pill">Review suggested</span>
+            </div>
+            <div class="mockup-line">
+              <span class="line-title">External prescription vs. clinic list</span>
+              <span class="line-meta">Source A · Active order · Source B · Prior dose</span>
+            </div>
+          </div>
+
+          <div class="mockup-divider"></div>
+
+          <div class="mockup-block">
+            <div class="mockup-row-head">
+              <span>Source Traceability</span>
+              <span class="mockup-muted">Origin preserved</span>
+            </div>
+            <div class="mockup-tags">
+              <span>Specimen date</span>
+              <span>Original unit</span>
+              <span>Source system</span>
+              <span>Record ID</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Patient Experience -->
+    <section class="section band-midnight" id="patients" aria-labelledby="patients-title">
+      <div class="shell split-showcase split-reverse">
+        <div class="showcase-frame" aria-hidden="true">
+          <div class="device-chrome">
+            <span class="chrome-label">PATIENT COMPANION · ILLUSTRATIVE CONCEPT</span>
+            <span class="chrome-badge">EDUCATION ONLY</span>
+          </div>
+
+          <div class="mockup-block">
+            <div class="mockup-row-head">
+              <span>Understanding your kidney labs</span>
+              <span class="mockup-muted">Plain language</span>
+            </div>
+            <p class="mockup-copy">eGFR and urine albumin-to-creatinine ratio look at different aspects of kidney health. Trends over time are interpreted together with your physician.</p>
+          </div>
+
+          <div class="mockup-divider"></div>
+
+          <div class="mockup-block">
+            <div class="mockup-row-head">
+              <span>Questions for your next visit</span>
+              <span class="mockup-muted">Appointment prep</span>
+            </div>
+            <ul class="mockup-checklist">
+              <li>How have my kidney lab trends changed since my last visit?</li>
+              <li>Do any of my current medications need a dose review?</li>
+              <li>Which follow-up labs should I plan before our next appointment?</li>
+            </ul>
+          </div>
+
+          <div class="mockup-foot">Educational context only · Not a diagnosis or treatment plan</div>
+        </div>
+
+        <div class="showcase-copy">
+          <p class="eyebrow">04 / Patient experience</p>
+          <h2 id="patients-title">Clearer understanding before every visit.</h2>
+          <p class="section-lead">Medical records are rarely written for patients. MEDVORA explores calm, understandable kidney health education so patients can follow their care without feeling overwhelmed.</p>
+
+          <dl class="feature-ledger">
+            <div class="ledger-row">
+              <dt>Kidney health information</dt>
+              <dd>Present key kidney indicators in a calm, structured format that highlights context over raw technical codes.</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Laboratory explanations</dt>
+              <dd>Explain what common kidney, urine, electrolyte, and related laboratory panels measure—grounded in established educational references and without diagnosing or prescribing.</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Appointment preparation</dt>
+              <dd>Help patients organize questions, notice what changed across visits, and have more productive conversations with their nephrology team.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Privacy & Responsible Technology -->
+    <section class="section band-slate" id="responsibility" aria-labelledby="responsibility-title">
+      <div class="shell">
+        <div class="section-grid-intro">
+          <div>
+            <p class="eyebrow">05 / Privacy &amp; responsible technology</p>
+            <h2 id="responsibility-title">Built with restraint.<br><span>Transparent about today’s limits.</span></h2>
+          </div>
+          <p class="section-lead">Healthcare technology requires honesty about what exists today versus what future clinical deployment demands. MEDVORA is currently a development-stage prototype using synthetic records.</p>
+        </div>
+
+        <div class="responsibility-grid">
+          <article class="status-panel">
+            <h3>Current development boundary</h3>
+            <p>MEDVORA is under active research and engineering development by DWAL LLC. The prototype operates exclusively with fictional, synthetic patient records for design and technical exploration.</p>
+            <p>Physicians remain solely responsible for clinical diagnosis, interpretation, and treatment decisions. Technology is intended to support clarity and preparation—never to replace qualified medical care.</p>
+          </article>
+
+          <article class="status-panel">
+            <h3>Explicit non-claims</h3>
+            <ul class="boundary-list">
+              <li>Not HIPAA-compliant certified and not authorized to store or transmit real patient information.</li>
+              <li>No production EHR integration; only synthetic developer sandboxes are explored during development.</li>
+              <li>Not clinically validated, not regulatorily approved or cleared, and makes no claim of proven clinical outcomes.</li>
+              <li>This static public website uses no analytics, no tracking, no third-party scripts, and no forms collecting personal or health data.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Notices, Company & Contact -->
+    <section class="section band-midnight" id="notices" aria-labelledby="notices-title">
+      <div class="shell">
+        <div class="section-grid-intro">
+          <div>
+            <p class="eyebrow">06 / Preliminary notices</p>
+            <h2 id="notices-title">Plainly stated from the start.</h2>
+          </div>
+          <p class="section-lead">These preliminary notices apply to this public information website and accurately describe the current development prototype. They are not a substitute for legal review or final product policies.</p>
+        </div>
+
+        <div class="notice-grid">
+          <article class="notice-block" id="privacy">
+            <span class="item-index">01 / Privacy</span>
+            <h3>Preliminary privacy notice</h3>
+            <p>This static information website is provided by DWAL LLC for MEDVORA. It does not use analytics or tracking, does not include forms, and does not intentionally collect patient information. If hosted publicly, the hosting provider may process basic request metadata under its own policies. Please do not send health or other sensitive information through this website.</p>
+            <p>The MEDVORA development prototype described here uses synthetic records. This notice is preliminary and applies only to this website; it does not describe a future service or establish how any future product may handle information. For privacy inquiries, email <a class="inline-link" href="mailto:ashraf.dwal@yahoo.com">ashraf.dwal@yahoo.com</a>.</p>
+          </article>
+
+          <article class="notice-block" id="terms">
+            <span class="item-index">02 / Terms</span>
+            <h3>Preliminary website terms</h3>
+            <p>These preliminary terms apply to this public information website provided by DWAL LLC for its MEDVORA product, a healthcare technology platform under development. Content is not medical advice, and the prototype is not available for diagnosis, treatment, or clinical care.</p>
+            <p>Do not rely on this website or the prototype to make health decisions, and do not submit patient information. These preliminary terms are not a final agreement and may be revised following appropriate review. For business inquiries, email <a class="inline-link" href="mailto:ashraf.dwal@yahoo.com">ashraf.dwal@yahoo.com</a>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-contact" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-layout">
         <div>
-          <h2>More connected information.<br><span>More useful conversations.</span></h2>
-          <p>Health information can be scattered across time, places and formats. MEDVORA is being designed to bring authorized records into a more organized view—supporting patients and physicians with context, not replacing care.</p>
+          <p class="eyebrow">07 / Company &amp; contact</p>
+          <h2 id="contact-title">DWAL LLC</h2>
+          <p class="section-lead">Developing MEDVORA for independent nephrology practices, physicians, and patients—with a focus on connected clinical intelligence and responsible healthcare technology.</p>
         </div>
-        <div class="intro-index">M<span>/</span>01</div>
-      </div>
-    </section>
-
-    <section class="platform section-shell" id="platform">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">A PLATFORM TAKING SHAPE</p>
-          <h2>Designed around<br>the whole timeline.</h2>
+        <div class="contact-box">
+          <span class="contact-label">Public business contact</span>
+          <a class="contact-email" href="mailto:ashraf.dwal@yahoo.com">ashraf.dwal@yahoo.com</a>
+          <p class="contact-note">This website has no contact form and does not collect patient or personal health information. Please do not email protected health information.</p>
         </div>
-        <p class="heading-note">A considered set of tools for bringing health information into focus, with patient authorization and clinical responsibility at the center.</p>
-      </div>
-
-      <div class="platform-layout">
-        <div class="timeline-visual" aria-hidden="true">
-          <div class="timeline-top"><span>HEALTH RECORD</span><span>LONGITUDINAL VIEW</span></div>
-          <div class="timeline-axis"><span></span><span></span><span></span><span></span><span></span></div>
-          <div class="timeline-event event-a"><i></i><div><b>Lab result</b><small>Source-linked · dated</small></div><time>MAR 12</time></div>
-          <div class="timeline-event event-b"><i></i><div><b>Medication history</b><small>Organized in context</small></div><time>APR 03</time></div>
-          <div class="timeline-event event-c"><i></i><div><b>Clinical note</b><small>Part of a bigger picture</small></div><time>MAY 21</time></div>
-          <div class="timeline-bottom"><span>Illustrative interface concept</span><span>01 — 03</span></div>
-        </div>
-        <div class="capability-list">
-          <article class="capability">
-            <span class="cap-num">01</span>
-            <div><h3>Connected by permission</h3><p>Patient-authorized connectivity is intended to bring health records together with the patient’s permission, while keeping the origin of information in view.</p></div>
-            <span class="cap-arrow" aria-hidden="true">↗</span>
-          </article>
-          <article class="capability">
-            <span class="cap-num">02</span>
-            <div><h3>A clearer longitudinal record</h3><p>Organize medical information across time—so results, conditions and medication history can be understood as part of an evolving story.</p></div>
-            <span class="cap-arrow" aria-hidden="true">↗</span>
-          </article>
-          <article class="capability">
-            <span class="cap-num">03</span>
-            <div><h3>Purposeful physician workspaces</h3><p>Clinical workspaces are being explored to help physicians review relevant information and prepare for a more informed visit.</p></div>
-            <span class="cap-arrow" aria-hidden="true">↗</span>
-          </article>
-          <article class="capability">
-            <span class="cap-num">04</span>
-            <div><h3>Explanations made approachable</h3><p>Patient-friendly health education and AI-assisted explanations may help make information easier to discuss and support appointment preparation.</p></div>
-            <span class="cap-arrow" aria-hidden="true">↗</span>
-          </article>
-        </div>
-      </div>
-      <p class="small-note">Conceptual product direction only. No feature described here is available for clinical care.</p>
-    </section>
-
-    <section class="principles" id="principles">
-      <div class="section-shell principle-grid">
-        <div class="principle-heading">
-          <p class="eyebrow">BUILT WITH HUMILITY</p>
-          <h2>Technology can<br>support care.<br><span>It cannot be care.</span></h2>
-        </div>
-        <div class="principle-copy">
-          <p class="large-copy">Physicians remain responsible for diagnosis and treatment.</p>
-          <p>MEDVORA is being developed as a tool to help organize information and support clearer conversations. Any future use in care would require appropriate review and validation. AI-assisted explanations are intended as support for understanding and appointment preparation—not as a diagnosis, treatment recommendation or substitute for a qualified professional.</p>
-          <div class="principle-rule"></div>
-          <p class="principle-foot">Patient understanding and physician judgment belong in the same conversation.</p>
-        </div>
-        <div class="principle-watermark" aria-hidden="true">M</div>
-      </div>
-    </section>
-
-    <section class="prototype section-shell">
-      <div class="prototype-card">
-        <div class="prototype-symbol" aria-hidden="true"><span></span><span></span></div>
-        <div class="prototype-main">
-          <p class="eyebrow">PLEASE NOTE</p>
-          <h2>This is a development prototype.</h2>
-          <p>MEDVORA is not available for clinical care. The product is under development and uses synthetic records in its prototype. Do not use it to make healthcare decisions or submit real patient information.</p>
-        </div>
-        <div class="prototype-side">
-          <span class="prototype-tag">DEVELOPMENT STATUS</span>
-          <strong>Not for clinical use</strong>
-          <span class="prototype-divider"></span>
-          <span>Not a live patient service</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="notices section-shell" id="notices">
-      <div class="notices-intro">
-        <p class="eyebrow">TRANSPARENCY, FROM THE START</p>
-        <h2>Early-stage notices.<br><span>Plainly stated.</span></h2>
-        <p>These preliminary notices describe this public website and the current development prototype. They are not a substitute for legal review or a final privacy or terms policy.</p>
-      </div>
-      <div class="notice-panels">
-        <article class="notice-panel" id="privacy">
-          <div class="notice-head"><span>01 / PRIVACY</span><span class="notice-marker">+</span></div>
-          <h3>Preliminary privacy notice</h3>
-          <p>This static information website is provided by DWAL LLC for MEDVORA. It does not use analytics or tracking, does not include forms, and does not intentionally collect patient information. If hosted publicly, the hosting provider may process basic request metadata under its own policies. Please do not send health or other sensitive information through this website.</p>
-          <p>The MEDVORA development prototype described here uses synthetic records. This notice is preliminary and applies only to this website; it does not describe a future service or establish how any future product may handle information. For privacy inquiries, email <a href="mailto:ashraf.dwal@yahoo.com">ashraf.dwal@yahoo.com</a>.</p>
-        </article>
-        <article class="notice-panel" id="terms">
-          <div class="notice-head"><span>02 / TERMS</span><span class="notice-marker">+</span></div>
-          <h3>Preliminary website terms</h3>
-          <p>These preliminary terms apply to this public information website provided by DWAL LLC for its MEDVORA product, a healthcare technology platform under development. Content is not medical advice, and the prototype is not available for diagnosis, treatment or clinical care.</p>
-          <p>Do not rely on this website or the prototype to make health decisions, and do not submit patient information. These preliminary terms are not a final agreement and may be revised following appropriate review. For business inquiries, email <a href="mailto:ashraf.dwal@yahoo.com">ashraf.dwal@yahoo.com</a>.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="contact-section" id="contact">
-      <div class="section-shell contact-inner">
-        <div>
-          <p class="eyebrow">BUSINESS CONTACT</p>
-          <h2>Start with a<br>considered conversation.</h2>
-        </div>
-        <div class="contact-detail">
-          <span>DWAL LLC</span>
-          <p><a href="mailto:ashraf.dwal@yahoo.com">ashraf.dwal@yahoo.com</a></p>
-          <small>Public business contact for MEDVORA. This website has no contact form.</small>
-        </div>
-        <div class="contact-stamp" aria-hidden="true">M<br><span>V</span></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="section-shell footer-top">
-      <a class="wordmark footer-brand" href="#top"><span class="mark" aria-hidden="true"><span></span><span></span><span></span></span><span>MEDVORA</span></a>
-      <span class="footer-descriptor">Intelligent Health Management</span>
+    <div class="shell footer-top">
+      <a class="wordmark" href="#top" aria-label="MEDVORA home">
+        <img class="brand-icon" src="favicon.svg" alt="" width="20" height="20">
+        <span class="wordmark-text">MEDVORA</span>
+      </a>
+      <span class="footer-tagline">Connected clinical intelligence for kidney health</span>
       <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
-    <div class="section-shell footer-bottom">
-      <span>© DWAL LLC · MEDVORA development prototype</span>
+    <div class="shell footer-bottom">
+      <span>© DWAL LLC · MEDVORA development-stage prototype</span>
       <span>Preliminary public information · Not for clinical use</span>
-      <div><a href="#privacy">Privacy notice</a><a href="#terms">Website terms</a></div>
+      <div class="footer-links">
+        <a href="#privacy">Privacy notice</a>
+        <a href="#terms">Website terms</a>
+        <a href="#contact">Contact</a>
+      </div>
     </div>
   </footer>
 </body>

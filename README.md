@@ -1,12 +1,16 @@
-# MEDVORA public company site
+# MEDVORA Public Company Website
 
-Plain static HTML and CSS for the MEDVORA public company site. This is a development-prototype information page, not a clinical service. No JavaScript, analytics, tracking, forms, external fonts, or external images are used.
+Standalone static HTML, CSS, and local SVG assets for the MEDVORA public company website provided by DWAL LLC. This is a development-stage prototype information page—not a clinical service, not HIPAA-certified, and independent from the private clinical application.
 
-## Optional hosting: GitHub Pages
+- **No JavaScript, analytics, tracking, cookies, external fonts, external images, or data-collection forms.**
+- **Mobile-first responsive layout** with semantic HTML, keyboard focus support, and `prefers-reduced-motion` support.
+- **Preserved logo/icon path:** `favicon.svg`.
+
+## Optional Hosting: GitHub Pages
 
 GitHub Pages is a free static hosting option. Publishing is not automatic; it makes the site public and must be a deliberate action by the repository owner.
 
-1. Create a **separate public repository** for this site, containing only these static site files.
+1. Create a **separate public repository** for this site containing only the static files in `public-company-site/`.
 2. Copy `index.html`, `styles.css`, `favicon.svg`, and this `README.md` to the repository root.
 3. In the repository, go to **Settings → Pages**.
 4. Under build and deployment, choose **Deploy from a branch**.
@@ -14,6 +18,6 @@ GitHub Pages is a free static hosting option. Publishing is not automatic; it ma
 6. Wait for GitHub Pages to finish deploying the site.
 7. Use `https://<OWNER>.github.io/<REPOSITORY>/` as the homepage URL.
 
-Replace `<OWNER>` and `<REPOSITORY>` with the GitHub account or organization name and repository name. Review all public content before enabling publication.
+Review all public content before enabling publication.
 
 Official instructions: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site

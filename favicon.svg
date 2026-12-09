@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect width="48" height="48" rx="12" fill="#142b43"/>
-  <path d="M12 29V19m12 17V12m12 15V17" stroke="#dfe5e9" stroke-linecap="round" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="MEDVORA mark">
+  <rect width="48" height="48" rx="12" fill="#0a111e"/>
+  <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="11.25" fill="none" stroke="#c8d4e3" stroke-opacity="0.22" stroke-width="1.5"/>
+  <path d="M13 30V18m11 18V12m11 16V17" stroke="#e8eef6" stroke-linecap="round" stroke-width="3.75"/>
 </svg>
