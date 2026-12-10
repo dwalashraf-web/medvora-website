@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05070b">
+  <meta name="description" content="MEDVORA Insights: AI that connects kidney and heart labs with medication changes across every source, so trends and their likely causes are visible at a glance.">
+  <title>Insights — MEDVORA</title>
+  <meta name="claude:search" content="The Insights page of the MEDVORA website, showing example AI-flagged trends that link lab changes to medication changes across hospitals and clinics, a four-step how-it-works, and the data MEDVORA tracks.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="index.html" aria-label="MEDVORA home">
+        <img class="brand-icon" src="favicon.svg" alt="" width="28" height="28">
+        <span class="wordmark-text">MEDVORA</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="insights.html" aria-current="page">Insights</a>
+        <a href="visit-prep.html">Visit Prep</a>
+        <a href="providers.html">For Providers</a>
+        <a href="connections.html">Connections</a>
+        <a href="resources.html">Resources</a>
+        <a class="nav-cta" href="index.html#early-access">Early access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="ph-title">
+      <div class="shell page-hero-inner">
+        <div>
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Insights</p>
+          <h1 id="ph-title">See what changed.<br><span class="grad">And why it changed.</span></h1>
+          <p class="hero-lead">MEDVORA lines up every lab, every medication change and every hospital visit on one timeline, then points out what moved and what changed right before it. The connections you'd find yourself, if you had an hour per chart.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="index.html#early-access">Request early access</a>
+            <a class="btn-secondary" href="#examples">See examples</a>
+          </div>
+        </div>
+        <div class="frame reveal" aria-label="Example insight with synthetic data">
+          <div class="frame-bar"><span>INSIGHT</span><span class="chip">Synthetic data</span></div>
+          <div class="fx">
+            <div class="fx-head"><span>Potassium</span><span class="chip warn">4.6 → 5.6</span></div>
+            <svg viewBox="0 0 360 110" fill="none" class="mini" aria-hidden="true">
+              <rect x="196" y="6" width="2" height="92" fill="#ffb35c" opacity=".55"/>
+              <text x="204" y="18" fill="#ffb35c" font-size="10" font-family="-apple-system, Segoe UI, sans-serif">Spironolactone added</text>
+              <line x1="0" y1="40" x2="360" y2="40" stroke="#c8d6e6" stroke-opacity=".1" stroke-dasharray="4 4"/>
+              <path d="M12 78 L70 74 L130 76 L188 72 L250 52 L346 34" stroke="#5cb8ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="346" cy="34" r="4.5" fill="#ffb35c"/>
+              <text x="12" y="104" fill="#93a4ba" font-size="10" font-family="-apple-system, Segoe UI, sans-serif">Jan</text>
+              <text x="318" y="104" fill="#93a4ba" font-size="10" font-family="-apple-system, Segoe UI, sans-serif">May</text>
+            </svg>
+          </div>
+          <div class="fx ai-note">
+            <span class="ai-tag">AI insight</span>
+            <p>Potassium rose after spironolactone was added by cardiology on 4/12. The patient is also on lisinopril, and eGFR is 31. Worth reviewing at this visit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-navy" id="examples" aria-labelledby="ex-title">
+      <div class="shell">
+        <p class="eyebrow">Examples</p>
+        <h2 id="ex-title" class="reveal">Connections hiding<br><span>across four different charts.</span></h2>
+        <div class="card-grid">
+          <article class="icard reveal"><span class="icard-pair">eGFR <i>↔</i> new medication</span><p>Creatinine climbed two weeks after an NSAID appeared on an urgent care note you never received.</p></article>
+          <article class="icard reveal"><span class="icard-pair">Weight <i>↔</i> diuretic dose</span><p>Home weight up 3 kg since the hospital cut furosemide at discharge.</p></article>
+          <article class="icard reveal"><span class="icard-pair">Potassium <i>↔</i> MRA / ACE inhibitor</span><p>K trending up since cardiology added spironolactone on top of lisinopril.</p></article>
+          <article class="icard reveal"><span class="icard-pair">UACR <i>↔</i> SGLT2 inhibitor</span><p>Urine albumin fell after empagliflozin was started, across three different labs.</p></article>
+          <article class="icard reveal"><span class="icard-pair">Hemoglobin <i>↔</i> iron studies</span><p>Hgb drifting down, and ferritin and TSAT from an outside lab point to iron deficiency.</p></article>
+          <article class="icard reveal"><span class="icard-pair">BNP <i>↔</i> eGFR</span><p>BNP and creatinine rising together across a cardiology visit and an ER stop.</p></article>
+        </div>
+        <p class="fine left">Examples use synthetic data. MEDVORA highlights patterns that happen together. It doesn't prove cause, and the physician decides what matters.</p>
+      </div>
+    </section>
+
+    <section class="section band-midnight" aria-labelledby="how-title">
+      <div class="shell">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title" class="reveal">From scattered records<br><span>to one clear signal.</span></h2>
+        <ol class="step-grid">
+          <li class="reveal"><span class="step-n">1</span><h3>Collect</h3><p>Labs, notes and med lists come in from hospitals, labs and specialist offices with the patient's permission.</p></li>
+          <li class="reveal"><span class="step-n">2</span><h3>Line up</h3><p>Everything lands on one timeline, with units matched and the source kept on every value.</p></li>
+          <li class="reveal"><span class="step-n">3</span><h3>Connect</h3><p>AI looks for lab changes that follow medication changes, admissions or new diagnoses.</p></li>
+          <li class="reveal"><span class="step-n">4</span><h3>Act</h3><p>You see the short list of what's worth discussing today. The patient sees a plain-language version.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section band-navy" aria-labelledby="track-title">
+      <div class="shell">
+        <div class="intro">
+          <div>
+            <p class="eyebrow">What MEDVORA follows</p>
+            <h2 id="track-title" class="reveal">Built around<br><span class="grad">the kidney and the heart.</span></h2>
+          </div>
+          <p class="lead">These are the numbers nephrology and cardiology live by, followed across every source, not just your own lab.</p>
+        </div>
+        <div class="cr-cloud reveal">
+          <span>eGFR</span><span>Creatinine</span><span>Cystatin C</span><span>UACR</span><span>UPCR</span><span>Potassium</span><span>Sodium</span><span>Bicarbonate</span><span>Phosphorus</span><span>PTH</span><span>Hemoglobin</span><span>Ferritin / TSAT</span><span>BNP</span><span>Blood pressure</span><span>Daily weight</span><span>Diuretics</span><span>RAAS blockers</span><span>SGLT2 inhibitors</span><span>MRAs</span><span>NSAIDs</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-cta" aria-labelledby="cta-title">
+      <div class="shell cta-box reveal">
+        <h2 id="cta-title">Stop finding out<br><span class="grad">three visits too late.</span></h2>
+        <a class="btn-primary big" href="index.html#early-access">Request early access</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <a class="wordmark" href="index.html" aria-label="MEDVORA home">
+          <img class="brand-icon" src="favicon.svg" alt="" width="24" height="24">
+          <span class="wordmark-text">MEDVORA</span>
+        </a>
+        <p>The whole patient. One screen.</p>
+      </div>
+      <div class="footer-col"><h4>Product</h4><a href="insights.html">Insights</a><a href="visit-prep.html">Visit Prep</a><a href="connections.html">Connections</a></div>
+      <div class="footer-col"><h4>For practices</h4><a href="providers.html">For Providers</a><a href="index.html#early-access">Early access</a></div>
+      <div class="footer-col"><h4>Learn</h4><a href="resources.html">Health Resources</a><a href="index.html#founder">Founder</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="index.html#privacy">Privacy</a><a href="index.html#terms">Terms</a><a href="mailto:ashraf.dwal@yahoo.com">Contact</a></div>
+    </div>
+    <div class="shell footer-bottom">
+      <span>© DWAL LLC · Development-stage prototype · Not for clinical use</span>
+      <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>

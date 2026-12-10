@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05070b">
+  <meta name="description" content="How MEDVORA is being built to connect hospital portals, reference labs, specialist offices, dialysis units and home devices, on open health-data standards.">
+  <title>Connections — MEDVORA</title>
+  <meta name="claude:search" content="The Connections page of the MEDVORA website, describing the kinds of record sources MEDVORA is being built to connect and the open standards it uses, with a clear note on what is live today.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="index.html" aria-label="MEDVORA home">
+        <img class="brand-icon" src="favicon.svg" alt="" width="28" height="28">
+        <span class="wordmark-text">MEDVORA</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="insights.html">Insights</a>
+        <a href="visit-prep.html">Visit Prep</a>
+        <a href="providers.html">For Providers</a>
+        <a href="connections.html" aria-current="page">Connections</a>
+        <a href="resources.html">Resources</a>
+        <a class="nav-cta" href="index.html#early-access">Early access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="ph-title">
+      <div class="shell page-hero-inner single">
+        <div>
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Connections</p>
+          <h1 id="ph-title">Built to connect<br><span class="grad">wherever your patients go.</span></h1>
+          <p class="hero-lead">A kidney or heart patient's story is spread across hospitals, reference labs, specialists, dialysis units and their own home. MEDVORA is being built to bring every one of those sources into one view, with the patient's permission.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-navy" aria-labelledby="src-title">
+      <div class="shell">
+        <p class="eyebrow">Sources</p>
+        <h2 id="src-title" class="reveal">Every place<br><span>the record lives.</span></h2>
+        <div class="card-grid">
+          <article class="icard reveal"><span class="status-tag">In development</span><h3>Hospital &amp; health-system portals</h3><p>Discharge summaries, inpatient labs and medication lists, through the patient-access APIs that US health systems offer under federal law.</p></article>
+          <article class="icard reveal"><span class="status-tag">In development</span><h3>Reference laboratories</h3><p>Outpatient chemistry, urine studies and hematology from national and regional labs.</p></article>
+          <article class="icard reveal"><span class="status-tag">In development</span><h3>Specialist &amp; primary care offices</h3><p>Cardiology, endocrinology and PCP notes and prescriptions from their own portals.</p></article>
+          <article class="icard reveal"><span class="status-tag">Planned</span><h3>Dialysis units</h3><p>Monthly labs, treatment details and access information from outpatient dialysis.</p></article>
+          <article class="icard reveal"><span class="status-tag">Planned</span><h3>Home devices</h3><p>Blood pressure cuffs and scales, for daily weight and BP between visits.</p></article>
+          <article class="icard reveal"><span class="status-tag">In development</span><h3>Documents &amp; photos</h3><p>PDF lab reports, C-CDA files and photos of paper results, read and filed automatically.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-midnight" aria-labelledby="std-title">
+      <div class="shell">
+        <div class="intro">
+          <div>
+            <p class="eyebrow">Open standards</p>
+            <h2 id="std-title" class="reveal">Built on the standards<br><span class="grad">healthcare already speaks.</span></h2>
+          </div>
+          <p class="lead">Instead of one-off integrations, MEDVORA uses the same open formats that US hospitals and EHR vendors are required to support, so each new connection works the same way.</p>
+        </div>
+        <div class="cr-cloud reveal">
+          <span>HL7 FHIR R4</span><span>SMART on FHIR</span><span>C-CDA documents</span><span>US Core data</span><span>21st Century Cures Act patient access</span><span>LOINC lab codes</span><span>RxNorm medications</span>
+        </div>
+        <p class="fine left">Today MEDVORA runs on synthetic data in developer sandboxes only. No production connection to any health system, lab or EHR is live yet.</p>
+      </div>
+    </section>
+
+    <section class="section band-cta" aria-labelledby="cta-title">
+      <div class="shell cta-box reveal">
+        <h2 id="cta-title">Need a specific system?<br><span class="grad">Tell us.</span></h2>
+        <p class="lead">Let us know which hospitals, labs and EHRs your practice uses, and we'll build those connections first.</p>
+        <a class="btn-primary big" href="mailto:ashraf.dwal@yahoo.com?subject=MEDVORA%20connection%20request">Request a connection</a>
+        <p class="fine">Opens your email app, or write to ashraf.dwal@yahoo.com.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <a class="wordmark" href="index.html" aria-label="MEDVORA home">
+          <img class="brand-icon" src="favicon.svg" alt="" width="24" height="24">
+          <span class="wordmark-text">MEDVORA</span>
+        </a>
+        <p>The whole patient. One screen.</p>
+      </div>
+      <div class="footer-col"><h4>Product</h4><a href="insights.html">Insights</a><a href="visit-prep.html">Visit Prep</a><a href="connections.html">Connections</a></div>
+      <div class="footer-col"><h4>For practices</h4><a href="providers.html">For Providers</a><a href="index.html#early-access">Early access</a></div>
+      <div class="footer-col"><h4>Learn</h4><a href="resources.html">Health Resources</a><a href="index.html#founder">Founder</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="index.html#privacy">Privacy</a><a href="index.html#terms">Terms</a><a href="mailto:ashraf.dwal@yahoo.com">Contact</a></div>
+    </div>
+    <div class="shell footer-bottom">
+      <span>© DWAL LLC · Development-stage prototype · Not for clinical use</span>
+      <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>

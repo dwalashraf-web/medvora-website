@@ -2,7 +2,8 @@
 
 Standalone static HTML, CSS, and local SVG assets for the MEDVORA public company website provided by DWAL LLC. This is a development-stage prototype information page—not a clinical service, not HIPAA-certified, and independent from the private clinical application.
 
-- **No JavaScript, analytics, tracking, cookies, external fonts, external images, or data-collection forms.**
+- **Pages:** `index.html` (home), `insights.html`, `visit-prep.html`, `providers.html`, `connections.html`, `resources.html`, sharing `styles.css` and `site.js`.
+- **No analytics, tracking, cookies, external fonts, external images, or data-collection forms.** `site.js` only handles the mobile menu, the physician/patient toggle, resource filters and scroll animations.
 - **Mobile-first responsive layout** with semantic HTML, keyboard focus support, and `prefers-reduced-motion` support.
 - **Preserved logo/icon path:** `favicon.svg`.
 
