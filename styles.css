@@ -178,6 +178,8 @@ h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -.015em; line-height: 
 .toggle button[aria-selected="true"] { color: #04101f; }
 .view-panel { animation: fadeUp .45s ease; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } }
+.panel-title { margin-bottom: 28px; font-size: clamp(1.35rem, 2.6vw, 1.8rem); line-height: 1.25; letter-spacing: -.025em; }
+.panel-title span { color: var(--azure); }
 .split { display: grid; gap: 36px; align-items: center; }
 .ledger { border-top: 1px solid var(--hairline); }
 .ledger div { padding: 18px 0; border-bottom: 1px solid var(--hairline); }
