@@ -46,37 +46,69 @@
           <p class="hero-meta">Nephrology and cardiology first · Development-stage prototype · Synthetic data only</p>
         </div>
 
-        <!-- Animated convergence: records fly into one patient card -->
-        <div class="hero-stage" role="img" aria-label="Illustration: records from a hospital, a reference lab, a cardiology office and a clinic flow into one MEDVORA patient view with an eGFR trend and an AI summary. Synthetic data.">
-          <div class="src src-1" aria-hidden="true"><span class="src-tag">Regional Hospital</span><span class="src-body">Discharge summary · Cr 2.1</span></div>
-          <div class="src src-2" aria-hidden="true"><span class="src-tag">Reference Lab</span><span class="src-body">K 5.6 mmol/L · UACR 410</span></div>
-          <div class="src src-3" aria-hidden="true"><span class="src-tag">Cardiology</span><span class="src-body">Spironolactone 25 mg started</span></div>
-          <div class="src src-4" aria-hidden="true"><span class="src-tag">Clinic</span><span class="src-body">Furosemide 40 mg daily</span></div>
+        <!-- Connected orbit: every source converging into one view -->
+        <div class="hero-visual" role="img" aria-label="Animated illustration: labs, medications, hospital records and cardiology flow along connected paths into one MEDVORA view">
+          <svg class="convergence-svg" viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="coreHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#5cb8ff" stop-opacity="0.30"/>
+                <stop offset="55%" stop-color="#2d7fff" stop-opacity="0.08"/>
+                <stop offset="100%" stop-color="#05070b" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#5cb8ff" stop-opacity="0.08"/>
+                <stop offset="50%" stop-color="#8fd0ff" stop-opacity="0.7"/>
+                <stop offset="100%" stop-color="#5cb8ff" stop-opacity="0.08"/>
+              </linearGradient>
+              <linearGradient id="vGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#7cc6ff"/><stop offset="1" stop-color="#2d7fff"/>
+              </linearGradient>
+            </defs>
 
-          <div class="pt-card" aria-hidden="true">
-            <div class="pt-head">
-              <div class="pt-id">
-                <img src="favicon.svg" alt="" width="22" height="22">
-                <div>
-                  <strong>Synthetic patient · 68 M</strong>
-                  <span>CKD 3b · HFrEF · T2DM</span>
-                </div>
-              </div>
-              <span class="pt-badge">4 sources</span>
-            </div>
-            <div class="pt-chart">
-              <div class="pt-chart-head"><span>eGFR</span><span class="down">38 → 31</span></div>
-              <svg viewBox="0 0 300 70" fill="none">
-                <path class="trend-line" d="M6 18 L80 22 L150 30 L220 44 L294 52" stroke="url(#tg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#8fc8ff"/><stop offset="1" stop-color="#3d8bff"/></linearGradient></defs>
-                <circle class="trend-dot" cx="294" cy="52" r="4" fill="#5cb8ff"/>
-              </svg>
-            </div>
-            <div class="pt-ai">
-              <span class="ai-tag">AI summary</span>
-              <p class="typed" data-text="eGFR down 18% over 6 months. Cardiology started spironolactone 4/12, and K is now 5.6. Furosemide dose differs between the hospital and clinic lists. Review K and reconcile the diuretic."></p>
-            </div>
-          </div>
+            <circle cx="260" cy="210" r="185" fill="url(#coreHalo)"/>
+            <circle class="ring-slow" cx="260" cy="210" r="168" stroke="#8fc8ff" stroke-opacity="0.14" stroke-width="1"/>
+            <circle class="ring-dashed" cx="260" cy="210" r="126" stroke="#8fc8ff" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 7"/>
+            <circle class="ring-glow" cx="260" cy="210" r="84" stroke="url(#arcGrad)" stroke-width="1.4"/>
+
+            <g class="orbit-a"><ellipse cx="260" cy="210" rx="196" ry="74" transform="rotate(-22 260 210)" stroke="#c8d6e6" stroke-opacity="0.16"/><circle cx="456" cy="210" r="3" fill="#5cb8ff" transform="rotate(-22 260 210)"/></g>
+            <g class="orbit-b"><ellipse cx="260" cy="210" rx="178" ry="62" transform="rotate(34 260 210)" stroke="#c8d6e6" stroke-opacity="0.13"/><circle cx="82" cy="210" r="2.5" fill="#9fd4ff" transform="rotate(34 260 210)"/></g>
+
+            <!-- Paths, each with a travelling pulse -->
+            <g stroke-width="1.3">
+              <path d="M68 118 C135 128, 178 166, 224 194" stroke="#5cb8ff" stroke-opacity="0.35"/>
+              <path d="M74 304 C142 292, 182 252, 224 226" stroke="#5cb8ff" stroke-opacity="0.35"/>
+              <path d="M452 126 C386 138, 342 168, 296 194" stroke="#5cb8ff" stroke-opacity="0.35"/>
+              <path d="M446 298 C382 284, 340 250, 296 226" stroke="#5cb8ff" stroke-opacity="0.35"/>
+              <path class="pulse p1" d="M68 118 C135 128, 178 166, 224 194" stroke="#bfe4ff" stroke-width="2.4" stroke-linecap="round"/>
+              <path class="pulse p2" d="M74 304 C142 292, 182 252, 224 226" stroke="#bfe4ff" stroke-width="2.4" stroke-linecap="round"/>
+              <path class="pulse p3" d="M452 126 C386 138, 342 168, 296 194" stroke="#bfe4ff" stroke-width="2.4" stroke-linecap="round"/>
+              <path class="pulse p4" d="M446 298 C382 284, 340 250, 296 226" stroke="#bfe4ff" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+
+            <!-- Source nodes -->
+            <g fill="#0d1626" stroke="#5cb8ff" stroke-width="1.6">
+              <circle class="node" cx="68" cy="118" r="6"/>
+              <circle class="node" cx="74" cy="304" r="6"/>
+              <circle class="node" cx="452" cy="126" r="6"/>
+              <circle class="node" cx="446" cy="298" r="6"/>
+            </g>
+
+            <!-- Heartbeat under the cardiology node -->
+            <path class="ecg" d="M392 342 h14 l6 -10 l7 22 l7 -30 l6 18 h16" stroke="#ff8a9a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Central MEDVORA core -->
+            <circle class="core" cx="260" cy="210" r="44" fill="#0b1a33" stroke="#5cb8ff" stroke-opacity="0.55" stroke-width="1.4"/>
+            <path d="M241 226V196l19 19 19-19v30" stroke="#eef4fc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M249 207l11 21 11-21" stroke="url(#vGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <g fill="#a9c3dd" font-size="10" letter-spacing="1.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+              <text x="40" y="98">LAB HISTORIES</text>
+              <text x="40" y="330">MEDICATIONS</text>
+              <text x="350" y="106">HOSPITAL RECORDS</text>
+              <text x="380" y="276">CARDIOLOGY</text>
+              <text x="186" y="404" fill="#5cb8ff" letter-spacing="2.2">ONE CONNECTED VIEW</text>
+            </g>
+          </svg>
         </div>
       </div>
     </section>
@@ -292,21 +324,6 @@
   <script>
   (function () {
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // Typed AI summary
-    var t = document.querySelector('.typed');
-    if (t) {
-      var text = t.getAttribute('data-text');
-      if (reduce) { t.textContent = text; }
-      else {
-        var i = 0;
-        setTimeout(function step() {
-          t.textContent = text.slice(0, ++i);
-          if (i < text.length) setTimeout(step, 22);
-          else t.classList.add('done');
-        }, 2600);
-      }
-    }
 
     // Physician / Patient toggle
     var tabs = document.querySelectorAll('.toggle [role="tab"]');
