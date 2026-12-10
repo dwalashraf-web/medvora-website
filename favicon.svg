@@ -1,5 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="MEDVORA mark">
-  <rect width="48" height="48" rx="12" fill="#0a111e"/>
-  <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="11.25" fill="none" stroke="#c8d4e3" stroke-opacity="0.22" stroke-width="1.5"/>
-  <path d="M13 30V18m11 18V12m11 16V17" stroke="#e8eef6" stroke-linecap="round" stroke-width="3.75"/>
+  <defs>
+    <linearGradient id="v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5cb8ff"/>
+      <stop offset="1" stop-color="#2d7fff"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="12" fill="#0b1a33"/>
+  <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="11.25" fill="none" stroke="#7fb4ff" stroke-opacity="0.28" stroke-width="1.5"/>
+  <path d="M11 34V14l13 13 13-13v20" fill="none" stroke="#eef4fc" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17 22l7 14 7-14" fill="none" stroke="url(#v)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
