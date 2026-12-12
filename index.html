@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#05070b">
   <meta name="description" content="MEDVORA by DWAL LLC: every lab, every medication, every hospital in one screen. A clinical intelligence platform in development for nephrology and cardiology, built by a practicing nephrologist.">
-  <title>MEDVORA — The Whole Patient. One Screen.</title>
-  <meta name="claude:search" content="A dark, azure-accented homepage for MEDVORA, a clinical intelligence platform in development for nephrology and cardiology. An animated orbit hero, a before-and-after section, a physician/patient view toggle, a founder note, an early-access call and privacy notices. A healthcare startup website.">
+  <title>MEDVORA website v2 (preview)</title>
+  <meta name="claude:search" content="A dark, azure-accented homepage for MEDVORA, a clinical intelligence platform in development for nephrology and cardiology. It opens with a short animated intro where a stream of red blood cells pulses from the heart to the kidney, a glomerulus filters it and a drop becomes the logo; a second intro where pictures of the heart, kidney and blood spiral together into the logo. An animated orbit hero, a before-and-after section, a physician/patient view toggle, a founder note, an early-access call and privacy notices. A healthcare startup website.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="intro.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body id="top">
+  <script src="intro.js"></script>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -40,12 +42,13 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Built by a practicing nephrologist</p>
           <h1 id="hero-title">Stop hunting the chart.<br><span class="grad">Start treating the patient.</span></h1>
-          <p class="hero-lead">Every lab, every medication, every hospital, all in one screen. MEDVORA pulls your patient's scattered records together, and AI turns them into the summary you'd write yourself if you had the time.</p>
+          <p class="hero-lead">See how MEDVORA brings sample labs, medications, and questions for your next visit into one view. Explore the demo with fictional records.</p>
           <div class="hero-actions">
             <a class="btn-primary" href="#early-access">Request early access</a>
             <a class="btn-secondary" href="#how">See how it works</a>
           </div>
           <p class="hero-meta">Nephrology and cardiology first · Development-stage prototype · Synthetic data only</p>
+          <div class="mv-pick"><span>Watch the intro:</span><button type="button" data-replay-intro="stream">Heart to kidney</button><button type="button" data-replay-intro="data">All your data, one screen</button></div>
         </div>
 
         <!-- Connected orbit: every source converging into one view -->
@@ -196,10 +199,10 @@
         </div>
 
         <div class="view-panel" id="panel-pt" role="tabpanel" aria-labelledby="tab-pt" hidden>
-          <h3 class="panel-title">Send your results. <span>Walk into your next visit prepared.</span></h3>
+          <h3 class="panel-title">Review your results. <span>Walk into your next visit prepared.</span></h3>
           <div class="split">
             <dl class="ledger">
-              <div><dt>Send your results to your doctor</dt><dd>Share labs and records from other hospitals and offices, so your doctor sees the full picture before you arrive.</dd></div>
+              <div><dt>Prepare for a conversation with your doctor</dt><dd>Review sample results and bring the questions you want to discuss at your next visit.</dd></div>
               <div><dt>Your kidney health, in plain words</dt><dd>What eGFR, creatinine and urine protein measure, explained calmly and without jargon.</dd></div>
               <div><dt>Follow your own trends</dt><dd>See how your labs are moving over time, then talk them through with your doctor.</dd></div>
               <div><dt>Arrive prepared</dt><dd>Questions for your next visit come ready, so nothing gets forgotten in the exam room.</dd></div>
@@ -264,7 +267,7 @@
           <article class="notice" id="status">
             <h3>Current status</h3>
             <ul>
-              <li>Not yet HIPAA-certified, and not authorized to store or transmit real patient information.</li>
+              <li>This public demo uses fictional records. Please do not submit real patient information.</li>
               <li>No production EHR integration. Development uses synthetic sandboxes only.</li>
               <li>Not clinically validated or cleared by any regulator, and makes no outcome claims.</li>
             </ul>
@@ -298,6 +301,7 @@
     </div>
     <div class="shell footer-bottom">
       <span>© DWAL LLC · Development-stage prototype · Not for clinical use</span>
+      <button class="mv-replay" type="button" data-replay-intro="kidney">Replay intro</button>
       <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
