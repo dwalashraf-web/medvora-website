@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#05070b">
   <meta name="description" content="MEDVORA by DWAL LLC: every lab, every medication, every hospital in one screen. A clinical intelligence platform in development for nephrology and cardiology, built by a practicing nephrologist.">
-  <title>MEDVORA — The Whole Patient. One Screen.</title>
-  <meta name="claude:search" content="A dark, azure-accented homepage for MEDVORA, a clinical intelligence platform in development for nephrology and cardiology. An animated orbit hero, a before-and-after section, a physician/patient view toggle, a founder note, an early-access call and privacy notices. A healthcare startup website.">
+  <title>MEDVORA website v2 (preview)</title>
+  <meta name="claude:search" content="A dark, azure-accented homepage for MEDVORA, a clinical intelligence platform in development for nephrology and cardiology. It opens with a short animated intro where a stream of red blood cells pulses from the heart to the kidney, a glomerulus filters it and a drop becomes the logo; a second intro where pictures of the heart, kidney and blood spiral together into the logo. An animated orbit hero, a before-and-after section, a physician/patient view toggle, a founder note, an early-access call and privacy notices. A healthcare startup website.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="intro.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body id="top">
+  <script src="intro.js"></script>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -46,6 +48,7 @@
             <a class="btn-secondary" href="#how">See how it works</a>
           </div>
           <p class="hero-meta">Nephrology and cardiology first · Development-stage prototype · Synthetic data only</p>
+          <div class="mv-pick"><span>Watch the intro:</span><button type="button" data-replay-intro="stream">Heart to kidney</button><button type="button" data-replay-intro="data">All your data, one screen</button></div>
         </div>
 
         <!-- Connected orbit: every source converging into one view -->
@@ -298,6 +301,7 @@
     </div>
     <div class="shell footer-bottom">
       <span>© DWAL LLC · Development-stage prototype · Not for clinical use</span>
+      <button class="mv-replay" type="button" data-replay-intro="kidney">Replay intro</button>
       <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
