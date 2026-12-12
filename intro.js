@@ -1,4 +1,4 @@
-/* MEDVORA opening animations: photo scenes from the founder's storyboard, canvas overlays and Web Audio sound.
+/* MEDVORA opening animations: photo scenes from the founder's storyboard and canvas overlays.
    Story: the heart beats -> blood travels down the aorta and renal artery into the kidney ->
    zoom into a glomerulus that filters it -> filtrate runs down the tubule -> a drop of urine falls ->
    the drop's ripple becomes the MEDVORA mark. Plays once per browser session; "Replay intro" in the footer. */
@@ -156,48 +156,6 @@
     }
     ctx.restore();
   }
-
-
-  // ---------- sound (synthesised with Web Audio; no audio files) ----------
-  var AC = null;
-  function audioCtx() {
-    try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); return AC; } catch (e) { return null; }
-  }
-  function env(g, at, peak, attack, decay) {
-    g.gain.setValueAtTime(0.0001, at);
-    g.gain.exponentialRampToValueAtTime(peak, at + attack);
-    g.gain.exponentialRampToValueAtTime(0.0001, at + attack + decay);
-  }
-  function tone(out, at, type, f0, f1, sweep, peak, attack, decay) {
-    var o = AC.createOscillator(), g = AC.createGain();
-    o.type = type; o.frequency.setValueAtTime(f0, at);
-    if (f1) o.frequency.exponentialRampToValueAtTime(f1, at + sweep);
-    env(g, at, peak, attack, decay); o.connect(g); g.connect(out);
-    o.start(at); o.stop(at + attack + decay + .05);
-  }
-  var NOISE = null;
-  function noise(out, at, dur, fA, fB, peak) {
-    if (!NOISE) { NOISE = AC.createBuffer(1, AC.sampleRate*2, AC.sampleRate); var d = NOISE.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random()*2 - 1; }
-    var src = AC.createBufferSource(), bp = AC.createBiquadFilter(), g = AC.createGain();
-    src.buffer = NOISE; bp.type = 'bandpass'; bp.Q.value = 1.2;
-    bp.frequency.setValueAtTime(fA, at); bp.frequency.exponentialRampToValueAtTime(fB, at + dur);
-    g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(peak, at + dur*.6); g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
-    src.connect(bp); bp.connect(g); g.connect(out); src.start(at); src.stop(at + dur + .05);
-  }
-  var SFX = {
-    beat: function (o, at, v) { v = v || 1; tone(o, at, 'sine', 95, 52, .09, .9*v, .006, .22); tone(o, at + .23, 'sine', 110, 64, .07, .55*v, .006, .18); },
-    drip: function (o, at) { tone(o, at, 'sine', 520, 1650, .07, .55, .004, .16); tone(o, at + .09, 'sine', 900, 1900, .05, .15, .004, .1); },
-    plop: function (o, at) { tone(o, at, 'sine', 380, 1250, .05, .5, .003, .14); tone(o, at + .02, 'sine', 180, 70, .25, .35, .005, .35); noise(o, at, .25, 2500, 900, .05); },
-    tick: function (o, at) { tone(o, at, 'sine', 1320, 0, 0, .06, .003, .07); },
-    whoosh: function (o, at, dur) { noise(o, at, dur, 250, 3200, .16); },
-    chime: function (o, at) {
-      [440, 554.37, 659.25, 880, 1108.73].forEach(function (f, i) {
-        tone(o, at + i*.07, 'sine', f, 0, 0, .16, .02, 2.6);
-        tone(o, at + i*.07, 'triangle', f*2, 0, 0, .025, .02, 1.4);
-      });
-      tone(o, at, 'sine', 110, 0, 0, .22, .25, 2.4);
-    }
-  };
 
 
   // ---------- shared ----------
@@ -478,24 +436,7 @@
   }
 
   // ---------- player ----------
-  function soundEvents(kind) {
-    var ev = [], k, b;
-    if (kind === 'data') {
-      for (k = 0; k < NT; k++) ev.push([150 + k*150, 'tick']);
-      ev.push([D.conv0 + 100, 'whoosh', 1.9]);
-      ev.push([D.logo - 120, 'beat', .8]);
-      ev.push([D.logo + 150, 'chime']);
-    } else {
-      for (b = BEAT0; b < T.fall0 - 200; b += PERIOD) ev.push([b, 'beat', b > T.bc1 ? .45 : b > T.bc0 ? .7 : 1]);
-      ev.push([T.bc0, 'whoosh', .8]);
-      ev.push([T.fall0, 'drip']);
-      ev.push([T.fall1, 'plop']);
-      ev.push([T.logo + 250, 'chime']);
-    }
-    return ev;
-  }
-
-  function play(kind, withSound) {
+  function play(kind) {
     if (document.querySelector('.mv-intro')) return;
     kind = kind === 'data' ? 'data' : 'stream';  // the old 'vessels' version was removed; every heart-to-kidney request plays the blood stream
     var TL = kind === 'data' ? D : T, CP = kind === 'data' ? CAPS_D : kind === 'stream' ? CAPS.map(function (c, i) { return i === 1 ? [c[0], c[1], 'With every beat, it flows to the kidneys\u2026'] : c; }) : CAPS;
@@ -511,7 +452,6 @@
       '<p class="mv-cap" aria-live="polite"></p>' +
       '<div class="mv-brand"><div class="mv-word">MEDVORA</div><div class="mv-tag">The whole patient. One screen.</div>' +
       '<ul class="mv-spec"><li class="now">Nephrology <span>Now</span></li><li style="transition-delay:.25s">Cardiology <span>Next</span></li><li style="transition-delay:.4s">Hematology <span>Next</span></li><li style="transition-delay:.55s">Primary care <span>Next</span></li></ul></div>' +
-      '<button class="mv-sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound on</span></button>' +
       '<button class="mv-skip" type="button">Skip intro</button>';
     document.body.prepend(root);
     document.documentElement.classList.add('mv-lock');
@@ -519,23 +459,6 @@
     var tiles = [].slice.call(root.querySelectorAll('.mv-tile'));
     var W, H, S, OX, OY, DPR, VIS, CS, raf, t0 = null, capIdx = -1, done = false;
 
-    var sbtn = root.querySelector('.mv-sound'), out = null, scheduled = false, muted = true;
-    function curT() { return t0 === null ? 0 : performance.now() - t0; }
-    function setSoundUI() { sbtn.setAttribute('aria-pressed', String(!muted)); sbtn.querySelector('span').textContent = muted ? 'Sound on' : 'Sound off'; sbtn.classList.toggle('live', !muted); }
-    function schedule() {
-      if (scheduled || t0 === null || !out) return;
-      scheduled = true; var tc = curT(), base = AC.currentTime + .03 - tc/1000;
-      soundEvents(kind).forEach(function (e) { if (e[0] >= tc - 20) SFX[e[1]](out, Math.max(AC.currentTime + .01, base + e[0]/1000), e[2]); });
-    }
-    function soundOn() {
-      if (!audioCtx()) { sbtn.hidden = true; return; }
-      if (!out) { out = AC.createGain(); out.gain.value = .85; out.connect(AC.destination); }
-      out.gain.cancelScheduledValues(AC.currentTime); out.gain.setValueAtTime(.85, AC.currentTime);
-      muted = false; setSoundUI(); schedule();
-    }
-    function soundOff() { if (out) out.gain.setTargetAtTime(0, AC.currentTime, .05); muted = true; setSoundUI(); }
-    sbtn.addEventListener('click', function () { muted ? soundOn() : soundOff(); });
-    if (withSound) soundOn();
 
     function size() {
       DPR = Math.min(window.devicePixelRatio || 1, 2); W = root.clientWidth; H = root.clientHeight;
@@ -550,7 +473,6 @@
 
     function finish() {
       if (done) return; done = true; markSeen();
-      if (out) { try { out.gain.setTargetAtTime(0, AC.currentTime, .12); var o2 = out; setTimeout(function () { o2.disconnect(); }, 900); } catch (e) {} }
       root.classList.add('out'); document.documentElement.classList.remove('mv-lock');
       setTimeout(function () { cancelAnimationFrame(raf); window.removeEventListener('resize', size); root.remove(); }, 750);
     }
@@ -559,7 +481,7 @@
     try { root.querySelector('.mv-skip').focus({ preventScroll: true }); } catch (e) {}
 
     function frame(now) {
-      if (t0 === null) { t0 = now; schedule(); }
+      if (t0 === null) { t0 = now; }
       var t = now - t0;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.fillStyle = '#05070b'; ctx.fillRect(0, 0, cv.width, cv.height);
@@ -594,13 +516,13 @@
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-replay-intro]');
-    if (b) { e.preventDefault(); window.scrollTo(0, 0); play(b.getAttribute('data-replay-intro'), true); }
+    if (b) { e.preventDefault(); window.scrollTo(0, 0); play(b.getAttribute('data-replay-intro')); }
   });
   window.medvoraIntro = play;
 
   loadPics(function () {});
 
-  // Autoplay once per browser session (silent until the visitor taps Sound on). #intro-data / #intro-kidney force a story.
+  // Autoplay once per browser session. #intro-data / #intro-kidney force a story.
   var forced = location.hash === '#intro-data' ? 'data' : location.hash === '#intro-stream' ? 'stream' : location.hash === '#intro-kidney' || location.hash === '#intro' ? 'kidney' : null;
   if (forced || (!reduce && !seen())) {
     var go = function () { play(forced || 'kidney'); };
