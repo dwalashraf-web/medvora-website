@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEDVORA workspace demo</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#eef4f9;color:#12283d;font:16px/1.55 system-ui,sans-serif}header{background:#091725;color:#eff7ff}header>div,main{max-width:1100px;margin:auto;padding:16px 24px}header>div{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{letter-spacing:.19em;font-weight:800}.sample{font-size:13px;color:#bbd7ef}main{padding-top:36px;padding-bottom:40px}h1,h2,h3,p{margin:0 0 12px}h1{font:clamp(38px,6vw,59px)/1.06 Georgia,serif;letter-spacing:-.035em}h2{font:29px/1.2 Georgia,serif}h3{font-size:17px}.muted{color:#465e74}.intro{max-width:615px;padding:55px 0}.card{background:#fff;border:1px solid #cad9e6;border-radius:12px;padding:20px}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}.grid>*{min-width:0}.actions,nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #9fb6c9;border-radius:6px;padding:8px 13px;background:white;color:#142b40}button.primary,nav button[aria-pressed=true]{background:#165687;color:white;border-color:#165687}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b53f38;outline-offset:3px}nav{border-bottom:1px solid #bfd0df;padding-bottom:12px;margin:22px 0}.tag{display:inline-block;font-size:12px;font-weight:700;background:#deedf9;padding:3px 7px;border-radius:4px}.row{padding:10px 0;border-bottom:1px solid #dde8ee;display:flex;justify-content:space-between;gap:12px}.row:last-child{border:0}.row small{color:#465e74;text-align:right}.review{border-left:3px solid #bf4e40;padding-left:10px}.stack>*+*{margin-top:12px}.field{display:block;width:100%;padding:8px;border:1px solid #8ba3b9;border-radius:6px;background:white;color:#12283d;margin:5px 0 12px}summary{cursor:pointer;font-weight:700}.footer{font-size:13px;color:#465e74;margin-top:20px}.actions form{margin:0}@media(max-width:650px){header>div,main{padding-left:16px;padding-right:16px}.grid{grid-template-columns:1fr}.intro{padding-top:25px}.card{padding:16px}}
+</style>
+<header><div><span class="brand">MEDVORA</span><span class="sample">Fictional workspace demo</span></div></header>
+<main>
+<section class="intro" id="entry"><h1>Open a sample workspace</h1><p class="muted">Explore the same visit as Jordan Lee or as the physician preparing to see Jordan. No account is required for this demo.</p><div class="actions"><button class="primary" data-role="Patient">Open Patient View</button><button data-role="Physician">Open Physician View</button></div></section>
+<section id="workspace" hidden>
+<div class="actions"><button id="switch">Switch view</button><button id="exit">Exit demo</button></div>
+<span class="tag" id="role-label"></span><h1 id="workspace-title" tabindex="-1">Jordan Lee</h1><p class="muted">Fictional patient · Sample visit June 18, 2025</p>
+<nav aria-label="Workspace" id="nav">
+<button data-target="overview" aria-controls="overview" aria-pressed="true">Overview</button>
+<button data-target="labs" aria-controls="labs" aria-pressed="false">Lab timeline</button>
+<button data-target="meds" aria-controls="meds" aria-pressed="false">Medications</button>
+<button data-target="visit" aria-controls="visit" aria-pressed="false">Visit agenda</button>
+<button data-target="sources" aria-controls="sources" aria-pressed="false">Sources</button>
+</nav>
+<section id="overview" class="grid">
+<article class="card"><h2 id="overview-title">Prepare for your visit</h2><p id="overview-copy" class="muted"></p><div class="row"><strong>Latest eGFR</strong><span>48 mL/min/1.73 m²</span></div><div class="row"><span>May 12, 2025</span><small>Northside Clinic Lab</small></div><div class="actions"><button data-open="labs">See the lab timeline</button></div></article>
+<article class="card"><h2>Bring to the visit</h2><p data-question>No sample question added.</p><p class="review">Two source records list different lisinopril doses.</p><button data-open="visit">Open visit agenda</button></article></section>
+<section id="labs" class="card" hidden><h2>Lab timeline</h2><label for="filter">Find a lab</label><input class="field" type="search" id="filter" placeholder="Try eGFR or potassium"><div class="stack" id="lab-list">
+<details data-lab="egfr"><summary>eGFR · Latest 48 · Previous 61 mL/min/1.73 m²</summary><div class="row"><span>48 · May 12, 2025</span><small>Northside Clinic Lab</small></div><div class="row"><span>61 · Nov 14, 2023</span><small>Valley Reference Lab</small></div></details>
+<details data-lab="creatinine"><summary>Creatinine · 1.42 mg/dL</summary><div class="row"><span>May 12, 2025</span><small>Northside Clinic Lab</small></div></details>
+<details data-lab="potassium"><summary>Potassium · 4.6 mmol/L</summary><div class="row"><span>Oct 4, 2024</span><small>Valley Reference Lab</small></div></details>
+</div><p id="empty" hidden>No matching sample labs.</p></section>
+<section id="meds" class="card" hidden><h2>Medication records</h2><p class="review">Lisinopril appears at two doses. Review the source records during the visit.</p><div class="row"><strong>Lisinopril · 5 mg</strong><small>Clinic medication list</small></div><div class="row"><strong>Lisinopril · 10 mg</strong><small>Outside visit record</small></div></section>
+<section id="visit" class="card" hidden><h2>Visit agenda</h2><p data-question>No sample question added.</p><form id="agenda"><label for="question">Choose a sample question</label><select class="field" id="question" required><option value="">Select a question</option><option>How has my kidney function changed?</option><option>Can we review my medication list?</option></select><button class="primary">Add to sample agenda</button></form><p id="saved" role="status"></p></section>
+<section id="sources" class="card" hidden><h2>Record sources</h2><div class="row"><strong>Northside Clinic Lab</strong><small>Fictional · Latest sample May 12, 2025</small></div><div class="row"><strong>Valley Reference Lab</strong><small>Fictional · Latest sample Oct 4, 2024</small></div><div class="row"><strong>Clinic medication list</strong><small>Fictional medication record</small></div><div class="row"><strong>Outside visit record</strong><small>Fictional medication record</small></div><p class="footer">This preview uses sample records. Live hospital connections are unavailable here.</p></section>
+<p class="footer">Sample records and agenda stay in this page. Refreshing resets the demo.</p>
+</section>
+</main>
+<script>
+const entry = document.getElementById('entry');
+const workspace = document.getElementById('workspace');
+const tabs = [...document.querySelectorAll('[data-target]')];
+let role;
+function openPanel(id) {
+  for (const tab of tabs) {
+    const active = tab.dataset.target === id;
+    tab.setAttribute('aria-pressed', String(active));
+    document.getElementById(tab.dataset.target).hidden = !active;
+  }
+}
+function openWorkspace(nextRole) {
+  role = nextRole;
+  const physician = role === 'Physician';
+  entry.hidden = true;
+  workspace.hidden = false;
+  document.getElementById('role-label').textContent = role + ' View';
+  document.getElementById('switch').textContent = physician ? 'Switch to Patient View' : 'Switch to Physician View';
+  document.getElementById('overview-title').textContent = physician ? 'Pre-visit summary' : 'Prepare for your visit';
+  document.getElementById('overview-copy').textContent = physician ? 'Review the outside results and patient agenda before the appointment.' : 'Review the latest results and choose a question to discuss.';
+  document.getElementById('agenda').hidden = physician;
+  document.getElementById('saved').textContent = '';
+  openPanel('overview');
+  document.getElementById('workspace-title').focus();
+}
+for (const button of document.querySelectorAll('[data-role]')) button.addEventListener('click', () => openWorkspace(button.dataset.role));
+for (const button of document.querySelectorAll('[data-target],[data-open]')) button.addEventListener('click', () => {
+  const id = button.dataset.target || button.dataset.open;
+  openPanel(id);
+  if (button.dataset.open) tabs.find(tab => tab.dataset.target === id).focus();
+});
+document.getElementById('switch').addEventListener('click', () => openWorkspace(role === 'Patient' ? 'Physician' : 'Patient'));
+document.getElementById('exit').addEventListener('click', () => {
+  workspace.hidden = true; entry.hidden = false;
+  entry.querySelector('button').focus();
+});
+document.getElementById('agenda').addEventListener('submit', event => {
+  event.preventDefault();
+  const value = document.getElementById('question').value;
+  if (role !== 'Patient' || !value) return;
+  for (const label of document.querySelectorAll('[data-question]')) label.textContent = value;
+  document.getElementById('saved').textContent = 'Added. You can see the question in Physician View.';
+});
+document.getElementById('filter').addEventListener('input', event => {
+  const query = event.target.value.trim().toLowerCase();
+  let matches = 0;
+  for (const lab of document.querySelectorAll('[data-lab]')) {
+    lab.hidden = !lab.textContent.toLowerCase().includes(query);
+    if (!lab.hidden) matches++;
+  }
+  document.getElementById('empty').hidden = matches > 0;
+});
+</script>
+</html>
